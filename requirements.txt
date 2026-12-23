@@ -1,0 +1,5 @@
+numpy>=1.26,<3
+opencv-python-headless>=4.9,<6
+Pillow>=10.3,<14
+scikit-image>=0.24,<0.28
+pyembroidery==1.5.1

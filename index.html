@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Needlecraft · DST studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202e2b;background:#f5f4ef;font:14px system-ui,sans-serif;--green:#155b4c;--edge:#dadfd9}header,.row,.tabs,.tools{display:flex;align-items:center;gap:10px}header{padding:17px 4%;border-bottom:1px solid var(--edge);background:white}header b{font: bold 24px Georgia;letter-spacing:-1px}small,.sub{color:#5b6964;font-size:12px;line-height:1.55}.end{margin-left:auto}.dot{color:#228c60}main{max-width:1390px;margin:24px auto;padding:0 3%;display:grid;grid-template-columns:320px 1fr;gap:21px}form,article,.card{border:1px solid var(--edge);background:white;border-radius:16px;min-width:0}form,.card{padding:19px}h1,h2,p{margin:0}h1{font:normal 23px Georgia}h2{font-size:14px}label{font-size:12px;display:block;color:#43534c;font-weight:550}input,select,button,a{font:inherit;color:inherit;border:1px solid #d6dcd7;border-radius:8px;padding:9px;background:white;min-width:0}input:not([type=checkbox]),select{width:100%;margin-top:6px;font-size:14px}button,a{cursor:pointer;text-decoration:none;font-weight:600;display:inline-block;text-align:center}button:hover,a:hover{filter:brightness(.95)}button:disabled{opacity:.55}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.zone{display:block;border:1.5px dashed #94b4a8;background:#f0f7f3;border-radius:10px;text-align:center;padding:15px 6px;margin:16px 0 6px;color:var(--green);cursor:pointer;overflow-wrap:anywhere}.zone strong{font-size:14px}.zone small{display:block;margin-top:4px}.zone:hover{background:#e4f2e9}.primary{background:var(--green);border:0;color:white;padding:12px 16px}#go{width:100%;margin-top:11px}.plain{border:0;color:var(--green);font-size:12px;padding:4px;background:none}hr{border:0;border-top:1px solid var(--edge);margin:16px 0}.checks{margin:9px 0;display:flex;gap:6px;align-items:center}input[type=checkbox]{accent-color:var(--green);margin:0;width:15px;height:15px}details{margin-top:13px}summary{cursor:pointer;font-size:13px;font-weight:600}section{min-width:0}.tools{justify-content:space-between;padding:13px 16px;flex-wrap:wrap}.tabs{gap:2px;background:#f1f3ef;padding:3px;border-radius:9px;flex-wrap:wrap}.tabs button{padding:7px 10px;background:none;border:0;font-size:12px;color:#55645d}.tabs .active{background:white;box-shadow:0 1px 4px #142c2022;color:var(--green)}#view{position:relative;display:grid;place-items:center;overflow:auto;background:#1b212b;min-height:325px;height:min(53vh,545px);background-image:linear-gradient(45deg,#ffffff04 25%,transparent 25% 75%,#ffffff04 75%);background-size:5px 5px}#img,#canvas{display:block;max-width:95%;max-height:min(49vh,505px);object-fit:contain}#view.zoom{display:block}#view.zoom #img,#view.zoom #canvas{max-width:none;max-height:none;width:155%;margin:auto}#img.initial{width:min(45%,280px)}#stats{display:grid;grid-template-columns:repeat(4,1fr);padding:18px 8px}#stats div{border-right:1px solid var(--edge);text-align:center}#stats div:last-child{border:0}#stats b{display:block;margin-top:5px;font-size:17px;font-variant-numeric:tabular-nums}.card{margin-top:15px}#threads{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}.thread{display:flex;align-items:center;gap:6px;border:1px solid var(--edge);border-radius:20px;padding:6px 10px;font-size:12px}.swatch{border-radius:50%;height:16px;width:16px;border:1px solid #0002}.warn{background:#fbf4df;color:#75471b;font-size:13px;border-radius:9px;padding:11px;line-height:1.6;margin:12px 0}#error{color:#a43f29;line-height:1.5;margin-top:7px}table{font-size:12px;width:100%;border-collapse:collapse;margin:8px 0}td,th{text-align:right;padding:7px 4px;border-bottom:1px solid #eef0ee}td:first-child,th:first-child{text-align:left}#exports{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}#replay{padding:12px 18px}input[type=range]{flex:1;accent-color:var(--green)}[hidden]{display:none!important}#state{font-size:12px;color:var(--green)}@media(max-width:840px){main{grid-template-columns:1fr;max-width:680px;margin:14px auto}#stats{grid-template-columns:1fr 1fr;gap:10px}.hide{display:none}header b{font-size:22px}#stats b{font-size:15px}}
+</style></head>
+<body>
+<header><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#155b4c"/><g stroke="#fff5dd" fill="none" stroke-width="1.5"><path d="M10 26L26 10Q30 5 24 8L10 26Z"/><path d="M25 10C8 2 2 18 12 21S28 16 26 28"/></g></svg><b>Needlecraft</b><small class="hide">/ &nbsp; DST Studio &nbsp; 0.3</small><small class="end"><span class="dot">●</span> &nbsp;Local processing</small></header>
+<main><form id="form">
+<div class="row"><h1>Design setup</h1><button class="plain end" type="button" id="sample">Load sample</button></div>
+<label id="zone" class="zone" tabindex="0"><strong id="filename">Choose or drop artwork</strong><small>PNG, JPG, BMP or WebP · 15 MB max</small><input hidden type="file" accept="image/png,image/jpeg,image/bmp,image/webp" id="file"></label>
+<hr><div class="row"><h2>Design box</h2><select id="unit" class="end" style="width:86px;margin:0;padding:6px" aria-label="Units"><option>in</option><option>mm</option></select></div>
+<div class="grid"><label>Max width<input name="width" type="number" value="1.5" required min=".01" step="any"></label><label>Max height<input name="height" type="number" value="1.5" required min=".01" step="any"></label></div>
+<p class="sub">Keeps proportions inside the box. Use the stitched dimensions below for fitting.</p>
+<div class="grid"><label>Hoop width<input name="hoop_width" type="number" value="5" required min=".01" step="any"></label><label>Hoop height<input name="hoop_height" type="number" value="5" required min=".01" step="any"></label></div>
+<hr><h2>Stitch plan</h2>
+<div class="grid"><label>Max colours<input type="number" name="colors" value="2" min="1" max="12" required></label>
+<label>Pitch (mm)<input type="number" name="density" value=".36" min=".3" max=".8" step=".01" required></label></div>
+<label>Stitch preference<select name="motion"><option value="auto">Automatic by shape</option><option value="fill">Tatami fill</option><option value="satin">Satin where narrow</option><option value="run">Centre-line run</option></select></label>
+<label class="checks"><input type="checkbox" name="cleanup" checked>Clean small colour specks</label>
+<label class="checks"><input type="checkbox" name="petals" checked>Separate touching petals</label>
+<label class="checks"><input type="checkbox" name="underlay">Sparse underlay on broad fills</label>
+<details><summary>Background and hoop margin</summary>
+<label>Remove background<select name="background"><option value="auto">Automatic</option><option value="alpha">Transparent only</option><option value="white">White</option><option value="black">Black</option></select></label>
+<div class="grid"><label>Tolerance<input name="tolerance" type="number" min="5" max="200" value="45" required></label><label>Margin (mm)<input name="margin" type="number" min="0" max="25" value="5" step=".1" required></label></div></details>
+<button class="primary" id="go">Generate stitches</button><p id="error" role="alert"></p></form>
+<section>
+<article><div class="tools"><div class="tabs" id="tabs"><button data-mode="input" class="active">Artwork</button><button data-mode="mask">Mask</button><button data-mode="preview">Thread</button><button data-mode="flat">Path</button><button data-mode="play">Replay</button></div><button class="plain" id="zoom">Zoom in</button></div>
+<div id="view"><img id="img" class="initial" alt="Design preview" src="/example.png"><canvas id="canvas" width="1200" height="1000" hidden></canvas></div>
+<div class="row" id="replay" hidden><button id="play">Play</button><input type="range" id="slider" aria-label="Command" min="0"><small id="position"></small><label class="checks"><input type="checkbox" id="jumps">Jumps</label></div>
+<div id="stats"></div></article>
+<div class="card"><div class="row"><h2>Stitch review</h2><span class="end" id="state" role="status">Sample loaded</span></div>
+<p id="intro" class="sub" style="margin-top:12px">Try the flower or bring your own flat artwork. Generate stitches to review the simulated thread, jumps and thread order before downloading.</p>
+<div hidden id="review"><div id="threads"></div><small id="details"></small><div class="warn" id="notice"></div>
+<details><summary>Compare stitch plans</summary><table><thead><tr><th>Plan</th><th>Stitches</th><th>Travel mm</th><th>Overlap*</th></tr></thead><tbody id="trials"></tbody></table><p class="sub">* Overlap is the intersection over union of the simulated thread and foreground masks. It cannot certify a sew-out.</p></details>
+<div id="exports"><a id="dst" class="primary">Download DST</a><a id="zip">Full job ZIP</a><a id="png">Thread PNG</a></div></div></div>
+</section></main>
+<script>
+const $=id=>document.getElementById(id),form=$('form'),fields=form.elements,ctx=$('canvas').getContext('2d');
+let file=null,source='/example.png',r=null,urls=[],timer=null,mode='input',rev=0;
+const showStats=q=>{$('stats').innerHTML=[['Stitched size',q?q.width_mm+' × '+q.height_mm+' mm':'—'],['Stitches',q?q.sewn_stitches.toLocaleString():'—'],['Jump records',q?q.jump_records:'—'],['Colours',q?q.thread_order.length:'—']].map(([a,b])=>'<div><small>'+a+'</small><b>'+b+'</b></div>').join('')};
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function view(m){
+ stop();mode=r?m:'input';$('img').hidden=mode==='play';$('canvas').hidden=$('replay').hidden=mode!=='play';
+ document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('active',b.dataset.mode===mode);b.disabled=!r&&b.dataset.mode!=='input'});
+ if(mode==='play'){draw();return}
+ let src=mode==='input'?source:'data:image/png;base64,'+r[mode==='mask'?'source':mode];if($('img').getAttribute('src')!==src)$('img').src=src;
+ $('img').className=mode==='input'&&!file?'initial':''
+}
+function reset(){
+ rev++;r=null;stop();urls.forEach(u=>URL.revokeObjectURL(u));urls=[];$('error').textContent='';$('intro').hidden=false;$('review').hidden=true;$('state').textContent=file?'Artwork loaded':'Sample loaded';showStats(null);view('input')
+}
+function pick(f){
+ if(source.startsWith('blob:'))URL.revokeObjectURL(source);file=f;fields.petals.checked=!file;source=f?URL.createObjectURL(f):'/example.png';$('filename').textContent=f?f.name:'Choose or drop artwork';reset()
+}
+$('file').onchange=e=>{if(e.target.files[0])pick(e.target.files[0])};$('zone').onkeydown=e=>{if(e.key==='Enter'){$('file').click();e.preventDefault()}};
+$('zone').ondragover=e=>e.preventDefault();$('zone').ondrop=e=>{e.preventDefault();if(e.dataTransfer.files[0])pick(e.dataTransfer.files[0])};
+$('sample').onclick=()=>{form.reset();pick(null)};
+form.oninput=()=>reset();form.onchange=()=>reset();
+const sizes=['width','height','hoop_width','hoop_height'];
+$('unit').onchange=()=>sizes.forEach(k=>fields[k].value=+(fields[k].value*($('unit').value==='mm'?25.4:1/25.4)).toFixed(5));
+$('zoom').onclick=()=>{$('zoom').textContent=$('view').classList.toggle('zoom')?'Fit view':'Zoom in'};
+$('tabs').onclick=e=>{if(e.target.dataset.mode)view(e.target.dataset.mode)};
+function draw(){
+ let s=r.sequence,limit=+$('slider').value,[w,h]=r.report.fitted_mm,k=Math.min(1140/w,940/h),x=600,y=500;
+ ctx.clearRect(0,0,1200,1000);ctx.lineWidth=1.6;
+ for(let i=0;i<limit;i++){
+  let [kind,a,b,c]=s[i],X=600+a*k,Y=500+b*k;
+  if(kind==='s'||(kind==='j'&&$('jumps').checked)){ctx.strokeStyle=kind==='j'?'#ff687b':r.report.thread_order[c].hex;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke()}
+  x=X;y=Y
+ }
+ ctx.fillStyle='white';ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill();$('position').textContent=limit+' / '+s.length
+}
+$('slider').oninput=draw;$('jumps').onchange=draw;$('play').onclick=()=>{
+ if(timer){stop();return}let slider=$('slider');if(+slider.value===+slider.max)slider.value=0;
+ $('play').textContent='Pause';timer=setInterval(()=>{slider.value=+slider.value+Math.ceil(+slider.max/180);draw();if(+slider.value>=+slider.max)stop()},50)
+};
+function attach(id,b64,ext){
+ let u=URL.createObjectURL(new Blob([Uint8Array.from(atob(b64),c=>c.charCodeAt(0))],{type:ext==='png'?'image/png':'application/octet-stream'}));urls.push(u);$(id).href=u;$(id).download=(file?file.name.replace(/\.[^.]+$/,''):'flower')+'.'+ext
+}
+form.onsubmit=async e=>{
+ e.preventDefault();reset();let v=rev;const opts=Object.fromEntries(new FormData(form));
+ sizes.forEach(k=>opts[k]=+(opts[k]*($('unit').value==='in'?25.4:1)).toFixed(4));for(let k of ['petals','underlay','cleanup'])opts[k]=fields[k].checked;
+ $('go').disabled=true;$('go').textContent='Planning stitches…';$('state').textContent='Checking paths…';
+ try{
+ let data=file||await(await fetch('/example.png')).blob();
+ let resp=await fetch('/convert',{method:'POST',headers:{'X-Studio-Token':'__TOKEN__','X-Settings':JSON.stringify(opts)},body:data});
+ if(!resp.ok)throw Error(await resp.text());let res=await resp.json();if(v!==rev)return;r=res;
+ let q=r.report;showStats(q);$('slider').max=r.sequence.length;$('slider').value=r.sequence.length;
+ $('intro').hidden=true;$('review').hidden=false;$('state').textContent='DST readback passed';$('threads').innerHTML=q.thread_order.map((t,i)=>'<span class="thread"><i class="swatch" style="background:'+t.hex+'"></i>'+(i+1)+' · '+t.hex+' · '+t.stitches+'</span>').join('');
+ $('details').textContent=q.candidate+' · '+q.jump_sequences+' travel sequences · '+q.jump_distance_mm+' mm travel · '+q.min_stitch_mm+'–'+q.max_stitch_mm+' mm stitches';
+ $('notice').textContent=(q.flags.length?q.flags.join(' · ')+'. ':'')+'Test file. Check line crossings, thread cuts and locks. Sew on scrap before using the garment.';
+ $('trials').replaceChildren();q.trials.forEach(t=>{let row=$('trials').insertRow();[t.candidate+(t.candidate===q.candidate?' ✓':''),t.sewn_stitches??'Skipped',t.jump_distance_mm??'—',t.error?'—':t.silhouette_iou_pct+'%'].forEach(x=>row.insertCell().textContent=x)});
+ attach('dst',r.dst,'dst');attach('zip',r.zip,'zip');attach('png',r.preview,'png');view('preview')
+ }catch(err){if(v===rev){$('error').textContent=err.message;$('state').textContent='Check input'}}finally{$('go').disabled=false;$('go').textContent='Generate stitches'}
+};reset()
+</script></body></html>
