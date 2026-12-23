@@ -1,0 +1,184 @@
+{
+  "candidate": "Swept",
+  "status": "Digital test only",
+  "width_mm": 38.1,
+  "height_mm": 38.1,
+  "hoop_mm": [
+    127.0,
+    127.0
+  ],
+  "margin_mm": 5.0,
+  "fitted_mm": [
+    38.1,
+    38.1
+  ],
+  "sewn_stitches": 1373,
+  "jump_records": 17,
+  "jump_sequences": 16,
+  "jump_distance_mm": 91.23,
+  "color_changes": 1,
+  "min_stitch_mm": 0.3,
+  "max_stitch_mm": 3.536,
+  "short_under_0_3mm": 0,
+  "repeated_segments": 0,
+  "max_hits_at_one_point": 2,
+  "coverage_pct": 86.2,
+  "silhouette_iou_pct": 84.59,
+  "overspill_pct": 2.17,
+  "binary_roundtrip": true,
+  "target_pitch_mm": 0.36,
+  "thread_width_model_mm": 0.32,
+  "thread_order": [
+    {
+      "rgb": [
+        240,
+        227,
+        190
+      ],
+      "hex": "#f0e3be",
+      "stitches": 1230,
+      "sewn_mm": 2388.9
+    },
+    {
+      "rgb": [
+        190,
+        137,
+        35
+      ],
+      "hex": "#be8923",
+      "stitches": 143,
+      "sewn_mm": 281.9
+    }
+  ],
+  "stitches_by_type": {
+    "fill": 1366,
+    "travel run": 7
+  },
+  "objects": [
+    {
+      "id": 1,
+      "thread": 1,
+      "type": "fill",
+      "angle_deg": 0.0,
+      "sewn": 151
+    },
+    {
+      "id": 2,
+      "thread": 1,
+      "type": "fill",
+      "angle_deg": 44.9,
+      "sewn": 153
+    },
+    {
+      "id": 5,
+      "thread": 1,
+      "type": "fill",
+      "angle_deg": 96.9,
+      "sewn": 154
+    },
+    {
+      "id": 6,
+      "thread": 1,
+      "type": "fill",
+      "angle_deg": 133.5,
+      "sewn": 153
+    },
+    {
+      "id": 8,
+      "thread": 1,
+      "type": "fill",
+      "angle_deg": 5.3,
+      "sewn": 158
+    },
+    {
+      "id": 7,
+      "thread": 1,
+      "type": "fill",
+      "angle_deg": 44.7,
+      "sewn": 149
+    },
+    {
+      "id": 4,
+      "thread": 1,
+      "type": "fill",
+      "angle_deg": 88.5,
+      "sewn": 156
+    },
+    {
+      "id": 3,
+      "thread": 1,
+      "type": "fill",
+      "angle_deg": 135.1,
+      "sewn": 156
+    },
+    {
+      "id": 9,
+      "thread": 2,
+      "type": "fill",
+      "angle_deg": 135.0,
+      "sewn": 143
+    }
+  ],
+  "skipped_ids": [],
+  "flags": [],
+  "limitations": [
+    "Coverage is a raster estimate of the combined silhouette. Inspect individual colours.",
+    "No explicit trim or locks. Check thread cuts and securing.",
+    "No calibrated fabric compensation. Test on scrap."
+  ],
+  "estimated_minutes_at_700_spm": 2.13,
+  "trials": [
+    {
+      "candidate": "Cross grain",
+      "sewn_stitches": 1378,
+      "jump_sequences": 18,
+      "jump_distance_mm": 116.9,
+      "short_under_0_3mm": 0,
+      "coverage_pct": 85.85,
+      "silhouette_iou_pct": 84.22,
+      "flags": []
+    },
+    {
+      "candidate": "Swept",
+      "sewn_stitches": 1373,
+      "jump_sequences": 16,
+      "jump_distance_mm": 91.23,
+      "short_under_0_3mm": 0,
+      "coverage_pct": 86.2,
+      "silhouette_iou_pct": 84.59,
+      "flags": []
+    },
+    {
+      "candidate": "Horizontal",
+      "sewn_stitches": 1368,
+      "jump_sequences": 28,
+      "jump_distance_mm": 105.29,
+      "short_under_0_3mm": 0,
+      "coverage_pct": 84.98,
+      "silhouette_iou_pct": 83.13,
+      "flags": [
+        "Frequent travel"
+      ]
+    }
+  ],
+  "filtered_foreground_pixels": 0,
+  "options": {
+    "width": 38.1,
+    "height": 38.1,
+    "hoop_width": 127,
+    "hoop_height": 127,
+    "margin": 5,
+    "density": 0.36,
+    "tolerance": 45,
+    "colors": 2,
+    "motion": "auto",
+    "background": "auto",
+    "fit": "contain",
+    "petals": true,
+    "underlay": false,
+    "cleanup": true
+  },
+  "version": "0.3.0",
+  "trim_count": "machine dependent",
+  "elapsed_seconds": 0.915
+}
